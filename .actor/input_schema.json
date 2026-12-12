@@ -1,0 +1,79 @@
+{
+  "title": "Money MD & llms.txt Crawler Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "Seed URLs to crawl. Supports Apify RequestList objects ({ \"url\": \"...\" }) or plain URL strings.",
+      "editor": "requestListSources",
+      "prefill": [
+        {
+          "url": "https://llmstxt.org/"
+        }
+      ]
+    },
+    "maxPages": {
+      "title": "Max Pages",
+      "type": "integer",
+      "description": "Maximum number of pages to extract.",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "maxDepth": {
+      "title": "Max Crawl Depth",
+      "type": "integer",
+      "description": "Maximum BFS link depth from startUrls (0 crawls only startUrls).",
+      "default": 2,
+      "minimum": 0,
+      "maximum": 10
+    },
+    "sameOriginOnly": {
+      "title": "Same Origin Only",
+      "type": "boolean",
+      "description": "Restrict link traversal to the origin(s) of startUrls.",
+      "default": true
+    },
+    "includeHiddenForms": {
+      "title": "Include Hidden Form Inputs",
+      "type": "boolean",
+      "description": "Include <input type=\"hidden\"> values in extracted Markdown and formFields metadata.",
+      "default": false
+    },
+    "generateLlmsTxt": {
+      "title": "Generate llms.txt & llms-full.txt",
+      "type": "boolean",
+      "description": "Generate llmstxt.org-compliant llms.txt and llms-full.txt files in the Key-Value Store.",
+      "default": true
+    },
+    "maxBudgetPages": {
+      "title": "Hard Budget Page Cap",
+      "type": "integer",
+      "description": "Hard ceiling on billable extracted pages (effective limit = min(maxPages, maxBudgetPages)) to prevent runaway Actor bills.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "respectRobotsTxt": {
+      "title": "Respect robots.txt",
+      "type": "boolean",
+      "description": "Fetch and honor origin robots.txt Disallow/Allow directives.",
+      "default": true
+    },
+    "siteTitle": {
+      "title": "llms.txt Site Title",
+      "type": "string",
+      "description": "Optional H1 title override for generated llms.txt.",
+      "editor": "textfield"
+    },
+    "siteSummary": {
+      "title": "llms.txt Site Summary",
+      "type": "string",
+      "description": "Optional summary blockquote override for generated llms.txt.",
+      "editor": "textfield"
+    }
+  },
+  "required": ["startUrls"]
+}

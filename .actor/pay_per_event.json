@@ -1,0 +1,12 @@
+{
+  "apify-actor-start": {
+    "eventTitle": "Actor run start",
+    "eventDescription": "Flat startup charge per Actor run.",
+    "eventPriceUsd": 0.005
+  },
+  "page-extracted": {
+    "eventTitle": "Page extracted to Markdown",
+    "eventDescription": "Charged once per extracted HTML page, strictly bounded by min(maxPages, maxBudgetPages).",
+    "eventPriceUsd": 0.0025
+  }
+}

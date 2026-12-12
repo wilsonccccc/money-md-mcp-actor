@@ -1,0 +1,30 @@
+{
+  "name": "money-md-mcp-actor",
+  "version": "1.0.0",
+  "description": "Zero-bloat form-aware Web-to-Markdown & llms.txt Apify Actor + native stdio MCP server solving modelcontextprotocol/servers#5922 with hard page budget caps.",
+  "type": "module",
+  "main": "src/actor.mjs",
+  "bin": {
+    "money-md-mcp": "src/mcp.mjs"
+  },
+  "scripts": {
+    "start": "node src/actor.mjs",
+    "mcp": "node src/mcp.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "apify",
+    "apify-actor",
+    "mcp",
+    "model-context-protocol",
+    "html-to-markdown",
+    "llms-txt",
+    "web-crawler",
+    "forms"
+  ],
+  "author": "ME. <274998646+mheci@users.noreply.github.com>",
+  "license": "MIT"
+}

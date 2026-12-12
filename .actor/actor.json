@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "money-md-mcp-actor",
+  "title": "Form-Aware Web-to-Markdown & llms.txt Crawler (MCP)",
+  "description": "Zero-bloat Node.js Apify Actor & stdio MCP server that extracts clean Markdown while preserving HTML form state (<input value>, <textarea>, <option selected>), generates llmstxt.org llms.txt & llms-full.txt bundles, respects robots.txt, and enforces hard maxBudgetPages caps.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

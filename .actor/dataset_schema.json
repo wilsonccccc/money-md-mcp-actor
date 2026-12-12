@@ -1,0 +1,78 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string"
+      },
+      "title": {
+        "type": ["string", "null"]
+      },
+      "description": {
+        "type": ["string", "null"]
+      },
+      "depth": {
+        "type": "integer"
+      },
+      "status": {
+        "type": "integer"
+      },
+      "formFieldsCount": {
+        "type": "integer"
+      },
+      "markdownBytes": {
+        "type": "integer"
+      },
+      "markdown": {
+        "type": "string"
+      }
+    },
+    "required": ["url", "depth", "status", "markdown"]
+  },
+  "views": {
+    "overview": {
+      "title": "Extracted Pages",
+      "transformation": {
+        "fields": [
+          "url",
+          "title",
+          "depth",
+          "status",
+          "formFieldsCount",
+          "markdownBytes"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": {
+            "label": "URL",
+            "format": "link"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "depth": {
+            "label": "Depth",
+            "format": "number"
+          },
+          "status": {
+            "label": "HTTP Status",
+            "format": "number"
+          },
+          "formFieldsCount": {
+            "label": "Form Fields",
+            "format": "number"
+          },
+          "markdownBytes": {
+            "label": "Markdown Bytes",
+            "format": "number"
+          }
+        }
+      }
+    }
+  }
+}
