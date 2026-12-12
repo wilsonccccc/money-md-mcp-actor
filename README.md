@@ -93,6 +93,8 @@ If this Actor or MCP server saves your agents double-fetches or runaway crawl bi
 | **x402 + MCP Worker Kit** | Dual-monetized Cloudflare Worker boilerplate (Base USDC x402 v2 + RapidAPI + stdio MCP + OpenAPI 3.1) | [Starter Kit ($29, Gumroad)](https://killyoursh.gumroad.com/l/x402-mcp-worker-kit) |
 | **money-extract-api & MCP** | Form-aware HTML-to-Markdown, `<think>` JSON sanitizer & `<=2MB` PDF-to-Markdown edge API + MCP wrapper | [RapidAPI ($9/$29/mo)](https://rapidapi.com/MahmoudE/api/money-extract-api-html-pdf-to-markdown-json-sanitizer) · [x402 Worker ($0.005/call)](https://money-extract-api.cf-fc2.workers.dev) · [MCP Repo](https://github.com/mheci/money-extract-mcp) |
 | **money-md-mcp-actor** | Zero-bloat form-aware Web-to-Markdown & `llms.txt` Apify Actor + native stdio MCP server with hard page budget caps | [Apify Store](https://apify.com/tuxpixel/money-md-mcp-actor) · [GitHub Repo](https://github.com/mheci/money-md-mcp-actor) |
+| **money-web-tools-api & MCP** | HTML table & KV extraction, semantic page diffing, and structure-aware RAG chunking edge API + MCP | [RapidAPI ($9/$29/mo)](https://rapidapi.com/MahmoudE/api/money-web-tools-api-table-extract-diff-rag-chunker) · [x402 Worker ($0.005/call)](https://money-web-tools-api.cf-fc2.workers.dev) · [MCP Repo](https://github.com/mheci/money-web-tools-mcp) |
+| **money-doc-ops-api & MCP** | PII/secret redaction, quoted email thread cleaning & structured invoice JSON extraction edge API + MCP | [x402 Worker ($0.005/call)](https://money-doc-ops-api.cf-fc2.workers.dev) · [MCP Repo](https://github.com/mheci/money-doc-ops-mcp) · [All Kits](https://killyoursh.gumroad.com) |
 
 ## License
 
