@@ -1,5 +1,7 @@
 # money-md-mcp-actor
 
+**Live on Apify Store:** [https://apify.com/tuxpixel/money-md-mcp-actor](https://apify.com/tuxpixel/money-md-mcp-actor)
+
 Zero-bloat **Form-Aware Web-to-Markdown & `llms.txt` Apify Actor + Native stdio MCP Server**.
 
 Built in pure Node.js ESM (`fetch` + zero external runtime dependencies, no Playwright/Chromium container bloat) to solve two real-world AI agent pain points:
