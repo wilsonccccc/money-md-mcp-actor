@@ -187,3 +187,63 @@ test('runActor executes INPUT.json -> OUTPUT.json, llms.txt, llms-full.txt, and 
     await fs.rm(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('runActor fetches INPUT and pushes dataset/KVS/PPE over Apify Cloud API when APIFY_TOKEN is set', async () => {
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'money-md-cloud-'));
+  const calls = [];
+  const mockFetch = async (url, init = {}) => {
+    const method = (init.method || 'GET').toUpperCase();
+    calls.push({ method, url: String(url), body: init.body });
+
+    if (url === 'https://api.apify.com/v2/key-value-stores/kvs123/records/INPUT' && method === 'GET') {
+      return {
+        ok: true,
+        status: 200,
+        headers: new Headers({ 'content-type': 'application/json' }),
+        text: async () =>
+          JSON.stringify({
+            startUrls: [{ url: 'https://cloud.example.com/' }],
+            maxPages: 2,
+            respectRobotsTxt: false,
+          }),
+      };
+    }
+    if (url === 'https://cloud.example.com/') {
+      return {
+        ok: true,
+        status: 200,
+        url,
+        headers: new Headers({ 'content-type': 'text/html' }),
+        text: async () => '<html><head><title>Cloud Page</title></head><body><h1>Hello Apify</h1></body></html>',
+      };
+    }
+    if (String(url).startsWith('https://api.apify.com/v2/')) {
+      return { ok: true, status: 201, headers: new Headers(), text: async () => '{}' };
+    }
+    return { ok: false, status: 404, headers: new Headers(), text: async () => '' };
+  };
+
+  try {
+    const summary = await runActor({
+      cwd: tmpDir,
+      env: {
+        APIFY_TOKEN: 'test-token',
+        APIFY_DEFAULT_KEY_VALUE_STORE_ID: 'kvs123',
+        APIFY_DEFAULT_DATASET_ID: 'ds456',
+        APIFY_ACTOR_RUN_ID: 'run789',
+      },
+      fetchImpl: mockFetch,
+    });
+
+    assert.equal(summary.ok, true);
+    assert.equal(summary.pagesCount, 1);
+    assert.equal(summary.remoteSynced, true);
+    assert.ok(calls.some((c) => c.method === 'GET' && c.url.endsWith('/key-value-stores/kvs123/records/INPUT')));
+    assert.ok(calls.some((c) => c.method === 'POST' && c.url.endsWith('/datasets/ds456/items')));
+    assert.ok(calls.some((c) => c.method === 'PUT' && c.url.endsWith('/key-value-stores/kvs123/records/OUTPUT')));
+    assert.ok(calls.some((c) => c.method === 'PUT' && c.url.endsWith('/key-value-stores/kvs123/records/llms.txt')));
+    assert.ok(calls.some((c) => c.method === 'POST' && c.url.endsWith('/actor-runs/run789/charge')));
+  } finally {
+    await fs.rm(tmpDir, { recursive: true, force: true });
+  }
+});

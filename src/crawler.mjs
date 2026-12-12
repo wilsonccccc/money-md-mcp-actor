@@ -450,5 +450,51 @@ export async function writeApifyOutputs(crawlResult, options = {}) {
   await fs.writeFile(outputPath, JSON.stringify(outputPayload, null, 2), 'utf8');
   filesWritten.push(outputPath);
 
-  return { datasetDir, kvsDir, outputPath, filesWritten };
+  const env = options.env || process.env;
+  const fetchImpl = options.fetchImpl || globalThis.fetch;
+  let remoteSynced = false;
+
+  if (env.APIFY_TOKEN) {
+    const base = (env.APIFY_API_BASE_URL || 'https://api.apify.com').replace(/\/$/, '');
+    const authHeader = { Authorization: `Bearer ${env.APIFY_TOKEN}` };
+
+    if (env.APIFY_DEFAULT_DATASET_ID && crawlResult.pages.length > 0) {
+      const dsRes = await fetchImpl(
+        `${base}/v2/datasets/${encodeURIComponent(env.APIFY_DEFAULT_DATASET_ID)}/items`,
+        {
+          method: 'POST',
+          headers: { ...authHeader, 'Content-Type': 'application/json' },
+          body: JSON.stringify(crawlResult.pages),
+        }
+      );
+      if (!dsRes.ok) {
+        throw new Error(`Apify Dataset push failed with HTTP ${dsRes.status}`);
+      }
+    }
+
+    if (env.APIFY_DEFAULT_KEY_VALUE_STORE_ID) {
+      const storeId = encodeURIComponent(env.APIFY_DEFAULT_KEY_VALUE_STORE_ID);
+      const putRecord = async (key, body, contentType) => {
+        const res = await fetchImpl(`${base}/v2/key-value-stores/${storeId}/records/${encodeURIComponent(key)}`, {
+          method: 'PUT',
+          headers: { ...authHeader, 'Content-Type': contentType },
+          body,
+        });
+        if (!res.ok) {
+          throw new Error(`Apify KVS PUT ${key} failed with HTTP ${res.status}`);
+        }
+      };
+
+      await putRecord('OUTPUT', JSON.stringify(outputPayload, null, 2), 'application/json; charset=utf-8');
+      if (crawlResult.llmsTxt !== null) {
+        await putRecord('llms.txt', crawlResult.llmsTxt, 'text/markdown; charset=utf-8');
+      }
+      if (crawlResult.llmsFullTxt !== null) {
+        await putRecord('llms-full.txt', crawlResult.llmsFullTxt, 'text/markdown; charset=utf-8');
+      }
+    }
+    remoteSynced = true;
+  }
+
+  return { datasetDir, kvsDir, outputPath, filesWritten, remoteSynced };
 }
