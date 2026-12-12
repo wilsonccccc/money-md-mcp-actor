@@ -1,0 +1,26 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Form-Aware Markdown & llms.txt Output",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Extracted Markdown Pages",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "llmsTxt": {
+      "type": "string",
+      "title": "llms.txt Index",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/llms.txt"
+    },
+    "llmsFullTxt": {
+      "type": "string",
+      "title": "llms-full.txt Bundle",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/llms-full.txt"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary JSON",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}
