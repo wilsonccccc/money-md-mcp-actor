@@ -85,6 +85,15 @@ npm test
 
 If this Actor or MCP server saves your agents double-fetches or runaway crawl bills, you can support maintenance via [PayPal](https://paypal.me/purebloodknight).
 
+## More Production AI Agent & Edge Tools
+
+| Product | What It Solves | Live Link |
+| :--- | :--- | :--- |
+| **n8n Agent Guard** | Reliability & cost-guard pack for n8n AI Agents (`<think>` JSON repair, error wrapping, memory compaction, token loop circuit breaker) | [Pro Pack ($19, Gumroad)](https://killyoursh.gumroad.com/l/n8n-agent-guard) · [Free MIT Starter](https://github.com/mheci/n8n-agent-guard) |
+| **x402 + MCP Worker Kit** | Dual-monetized Cloudflare Worker boilerplate (Base USDC x402 v2 + RapidAPI + stdio MCP + OpenAPI 3.1) | [Starter Kit ($29, Gumroad)](https://killyoursh.gumroad.com/l/x402-mcp-worker-kit) |
+| **money-extract-api & MCP** | Form-aware HTML-to-Markdown, `<think>` JSON sanitizer & `<=2MB` PDF-to-Markdown edge API + MCP wrapper | [RapidAPI ($9/$29/mo)](https://rapidapi.com/MahmoudE/api/money-extract-api-html-pdf-to-markdown-json-sanitizer) · [x402 Worker ($0.005/call)](https://money-extract-api.cf-fc2.workers.dev) · [MCP Repo](https://github.com/mheci/money-extract-mcp) |
+| **money-md-mcp-actor** | Zero-bloat form-aware Web-to-Markdown & `llms.txt` Apify Actor + native stdio MCP server with hard page budget caps | [Apify Store](https://apify.com/tuxpixel/money-md-mcp-actor) · [GitHub Repo](https://github.com/mheci/money-md-mcp-actor) |
+
 ## License
 
 MIT
