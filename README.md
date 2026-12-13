@@ -1,5 +1,7 @@
 # money-md-mcp-actor
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-mheci-money-md-mcp-actor-17cb2e49/badge.svg)](https://www.tensorblock.co/mcp/servers/github-mheci-money-md-mcp-actor-17cb2e49)
+
 **Live on Apify Store:** [https://apify.com/tuxpixel/money-md-mcp-actor](https://apify.com/tuxpixel/money-md-mcp-actor)
 
 Zero-bloat **Form-Aware Web-to-Markdown & `llms.txt` Apify Actor + Native stdio MCP Server**.
